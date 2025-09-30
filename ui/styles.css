@@ -1,0 +1,333 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 80%);
+}
+
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: 18px;
+  padding: 1.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(14px);
+}
+
+.app-header__brand h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #38bdf8;
+}
+
+.app-header__subtitle {
+  margin: 0.35rem 0 0;
+  color: #94a3b8;
+}
+
+.app-header__status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: rgba(15, 23, 42, 0.75);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.app-nav a {
+  color: #cbd5f5;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.app-nav a:hover,
+.app-nav a:focus {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(16px);
+}
+
+.card.full {
+  grid-column: 1 / -1;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+  color: #38bdf8;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  text-transform: capitalize;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.status-pill[data-tone="changes_requested"] {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+}
+
+.status-pill[data-tone="blocked"] {
+  background: rgba(248, 113, 113, 0.15);
+  color: #f87171;
+}
+
+.status-pill[data-tone="informational"] {
+  background: rgba(74, 222, 128, 0.15);
+  color: #4ade80;
+}
+
+.summary-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.summary-meta {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  color: #cbd5f5;
+}
+
+.summary-points {
+  list-style: disc;
+  margin: 1rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.metric {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.metric span {
+  display: block;
+}
+
+.metric span:first-child {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.metric span:last-child {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.severity-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+.severity-item {
+  list-style: none;
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.severity-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+}
+
+.issue-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.issue {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 16px;
+  padding: 1.25rem;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.issue__header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.issue__severity,
+.issue__status {
+  display: inline-flex;
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.issue__severity[data-level="blocker"] {
+  background: rgba(248, 113, 113, 0.2);
+  color: #fca5a5;
+}
+
+.issue__severity[data-level="critical"] {
+  background: rgba(248, 113, 113, 0.2);
+  color: #f87171;
+}
+
+.issue__severity[data-level="major"] {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fbbf24;
+}
+
+.issue__severity[data-level="minor"] {
+  background: rgba(96, 165, 250, 0.2);
+  color: #60a5fa;
+}
+
+.issue__severity[data-level="nit"] {
+  background: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+}
+
+.issue__status[data-state="open"] {
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #f87171;
+}
+
+.issue__status[data-state="pending_verification"] {
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: #fbbf24;
+}
+
+.issue__status[data-state="resolved"] {
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  color: #4ade80;
+}
+
+.issue__meta {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  color: #cbd5f5;
+  font-size: 0.9rem;
+}
+
+.tag-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.simple-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.simple-list li {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.notes-item[data-emphasis="warning"] {
+  border-color: rgba(251, 191, 36, 0.5);
+}
+
+.notes-item[data-emphasis="success"] {
+  border-color: rgba(74, 222, 128, 0.5);
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 1rem;
+  }
+
+  .app-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .app-header__status {
+    align-items: flex-start;
+  }
+}

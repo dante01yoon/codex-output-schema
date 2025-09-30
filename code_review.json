@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/code-review.json",
+  "title": "CodeReviewReport",
+  "description": "Schema describing a structured code review report optimized for UI presentation.",
+  "type": "object",
+  "properties": {
+    "review_id": {
+      "type": "string",
+      "description": "Unique identifier for the review session."
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp indicating when the review summary was generated."
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": ["approved", "changes_requested", "blocked", "informational"],
+      "description": "High-level disposition of the review to anchor UI state."
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Contextual information about the review run and reviewer.",
+      "properties": {
+        "reviewer": { "type": "string" },
+        "role": { "type": "string" },
+        "tool_name": { "type": "string" },
+        "tool_version": { "type": "string" },
+        "review_scope": {
+          "type": "object",
+          "properties": {
+            "repository": { "type": "string" },
+            "branch": { "type": "string" },
+            "compare_range": { "type": "string" }
+          },
+          "required": ["repository"],
+          "additionalProperties": false
+        },
+        "links": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" },
+          "uniqueItems": true
+        }
+      },
+      "required": ["reviewer"],
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "description": "Overview text blocks suitable for a hero section or header card.",
+      "properties": {
+        "headline": { "type": "string" },
+        "details": { "type": "string" },
+        "key_points": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "severity_counts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "severity": {
+                "type": "string",
+                "enum": ["blocker", "critical", "major", "minor", "nit"]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": ["severity", "count"],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": ["headline"],
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Quantitative indicators for quick-glance components.",
+      "properties": {
+        "total_issues": { "type": "integer", "minimum": 0 },
+        "blocking_issues": { "type": "integer", "minimum": 0 },
+        "files_with_issues": { "type": "integer", "minimum": 0 },
+        "tests_requested": { "type": "integer", "minimum": 0 },
+        "estimated_fix_time_minutes": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["total_issues"],
+      "additionalProperties": false
+    },
+    "issues": {
+      "type": "array",
+      "description": "Detailed review findings displayed in expandable cards or lists.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "severity": {
+            "type": "string",
+            "enum": ["blocker", "critical", "major", "minor", "nit"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["open", "pending_verification", "resolved", "risk_accepted", "wont_fix"]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "logic",
+              "test",
+              "style",
+              "performance",
+              "security",
+              "maintainability",
+              "documentation",
+              "dependency",
+              "other"
+            ]
+          },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "file": { "type": "string" },
+              "line_start": { "type": "integer", "minimum": 1 },
+              "line_end": { "type": "integer", "minimum": 1 },
+              "column": { "type": "integer", "minimum": 1 }
+            },
+            "required": ["file"],
+            "additionalProperties": false
+          },
+          "description": { "type": "string" },
+          "rationale": { "type": "string" },
+          "recommendation": {
+            "type": "object",
+            "properties": {
+              "summary": { "type": "string" },
+              "diff_snippet": { "type": "string" },
+              "references": {
+                "type": "array",
+                "items": { "type": "string", "format": "uri" },
+                "uniqueItems": true
+              }
+            },
+            "required": ["summary"],
+            "additionalProperties": false
+          },
+          "assignee": { "type": "string" },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "uniqueItems": true
+          },
+          "ui_state": {
+            "type": "object",
+            "description": "Hints for client rendering, such as pinning or collapsing.",
+            "properties": {
+              "pinned": { "type": "boolean" },
+              "highlight": { "type": "boolean" },
+              "section": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": ["id", "title", "severity", "scope", "description"],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "actions": {
+      "type": "array",
+      "description": "Explicit follow-ups surfaced as to-do chips or task lists.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["fix", "refactor", "test", "follow_up", "inform"]
+          },
+          "issue_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "owner": { "type": "string" },
+          "due_date": { "type": "string", "format": "date" }
+        },
+        "required": ["title", "type"],
+        "additionalProperties": false
+      }
+    },
+    "files": {
+      "type": "array",
+      "description": "Per-file rollups usable for navigation lists or tabs.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string" },
+          "display_name": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["unchanged", "modified", "added", "deleted"]
+          },
+          "issue_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "uniqueItems": true
+          }
+        },
+        "required": ["path"],
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "array",
+      "description": "General review remarks not tied to specific issues.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "body": { "type": "string" },
+          "emphasis": { "type": "string", "enum": ["info", "success", "warning", "danger"] }
+        },
+        "required": ["body"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["overall_status", "summary", "issues"],
+  "additionalProperties": false
+}

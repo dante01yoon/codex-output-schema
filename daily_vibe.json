@@ -1,0 +1,84 @@
+{
+  "type": "object",
+  "properties": {
+    "session_date": {
+      "type": "string",
+      "description": "ISO 8601 date (YYYY-MM-DD)"
+    },
+    "vibe_score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "1 = drained, 10 = euphoric"
+    },
+    "dominant_mood": {
+      "type": "string",
+      "enum": [
+        "flow",
+        "reflective",
+        "blocked",
+        "playful",
+        "focused",
+        "restless",
+        "curious",
+        "gritty"
+      ]
+    },
+    "energy_curve": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hour_block": { "type": "string", "description": "e.g. 09-10" },
+          "energy": { "type": "integer", "minimum": 1, "maximum": 5 }
+        },
+        "required": ["hour_block", "energy"],
+        "additionalProperties": false
+      },
+      "description": "Chronological blocks showing energy/flow"
+    },
+    "key_discoveries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "details": { "type": "string" },
+          "artifact": {
+            "type": ["string", "null"],
+            "description": "Optional link, commit, or file ref"
+          }
+        },
+        "required": ["title", "details", "artifact"],
+        "additionalProperties": false
+      },
+      "description": "Breakthroughs, insights, or interesting bugs"
+    },
+    "soundtrack": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Tracks/playlists that set the vibe"
+    },
+    "next_steps": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Actionable follow-ups for tomorrow"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free-form vibe journaling (optional)",
+      "minLength": 0
+    }
+  },
+  "required": [
+    "session_date",
+    "vibe_score",
+    "dominant_mood",
+    "energy_curve",
+    "key_discoveries",
+    "soundtrack",
+    "next_steps",
+    "notes"
+  ],
+  "additionalProperties": false
+}

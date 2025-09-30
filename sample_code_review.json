@@ -1,0 +1,184 @@
+{
+  "review_id": "rev-20250302-001",
+  "generated_at": "2025-03-02T12:34:56Z",
+  "overall_status": "changes_requested",
+  "metadata": {
+    "reviewer": "Dante Codes",
+    "role": "Senior Engineer",
+    "tool_name": "CodexReview",
+    "tool_version": "1.4.0",
+    "review_scope": {
+      "repository": "example/vibe-diary",
+      "branch": "feature/refine-mood-tracking",
+      "compare_range": "main...feature/refine-mood-tracking"
+    },
+    "links": [
+      "https://example.com/review/123",
+      "https://example.com/docs/style-guide"
+    ]
+  },
+  "summary": {
+    "headline": "Follow-up required before merge",
+    "details": "Two blocking issues identified around missing null checks and failing tests.",
+    "key_points": [
+      "Add coverage for the new mood aggregation helpers",
+      "Address potential NPE when moods are missing"
+    ],
+    "severity_counts": [
+      { "severity": "blocker", "count": 1 },
+      { "severity": "major", "count": 1 },
+      { "severity": "nit", "count": 2 }
+    ]
+  },
+  "metrics": {
+    "total_issues": 4,
+    "blocking_issues": 1,
+    "files_with_issues": 2,
+    "tests_requested": 2,
+    "estimated_fix_time_minutes": 180
+  },
+  "issues": [
+    {
+      "id": "ISSUE-001",
+      "title": "Handle missing mood entries",
+      "severity": "blocker",
+      "status": "open",
+      "category": "logic",
+      "scope": {
+        "file": "services/mood-aggregator.ts",
+        "line_start": 88,
+        "line_end": 104,
+        "column": 9
+      },
+      "description": "The aggregator throws when the user has no mood entries for the period.",
+      "rationale": "Null array access can crash the page and block mood insights.",
+      "recommendation": {
+        "summary": "Guard against empty arrays before calculating the average.",
+        "diff_snippet": "- const total = moods.reduce(...);\n+ const safeMoods = moods ?? [];\n+ if (!safeMoods.length) return defaultMetrics;",
+        "references": [
+          "https://example.com/docs/nullability"
+        ]
+      },
+      "assignee": "alex.dev",
+      "tags": ["backend", "stability"],
+      "ui_state": {
+        "pinned": true,
+        "highlight": true,
+        "section": "Blockers"
+      }
+    },
+    {
+      "id": "ISSUE-002",
+      "title": "Add missing regression test",
+      "severity": "major",
+      "status": "pending_verification",
+      "category": "test",
+      "scope": {
+        "file": "tests/mood-aggregator.spec.ts",
+        "line_start": 142,
+        "line_end": 176
+      },
+      "description": "New branch for mood streak resets lacks coverage.",
+      "rationale": "We need a regression test to prevent reintroducing the streak bug.",
+      "recommendation": {
+        "summary": "Add a test that verifies mood streak resets when gaps exceed 3 days.",
+        "references": []
+      },
+      "assignee": "qa.bot",
+      "tags": ["tests"],
+      "ui_state": {
+        "pinned": false,
+        "highlight": false
+      }
+    },
+    {
+      "id": "ISSUE-003",
+      "title": "Refactor duplicated styling",
+      "severity": "nit",
+      "status": "open",
+      "category": "style",
+      "scope": {
+        "file": "components/MoodCard.vue",
+        "line_start": 65,
+        "line_end": 81
+      },
+      "description": "Button heights differ across mood cards.",
+      "rationale": "Consistency makes hover states readable.",
+      "recommendation": {
+        "summary": "Extract shared Tailwind class set into a utility.",
+        "references": []
+      },
+      "tags": ["frontend"],
+      "ui_state": {
+        "highlight": true,
+        "section": "UI polish"
+      }
+    },
+    {
+      "id": "ISSUE-004",
+      "title": "Spell-check notification copy",
+      "severity": "nit",
+      "status": "resolved",
+      "category": "documentation",
+      "scope": {
+        "file": "copy/notifications.md",
+        "line_start": 12,
+        "line_end": 12
+      },
+      "description": "Typo in the new notification stub.",
+      "recommendation": {
+        "summary": "Replace 'recieve' with 'receive'."
+      },
+      "tags": ["copy"],
+      "ui_state": {
+        "pinned": false
+      }
+    }
+  ],
+  "actions": [
+    {
+      "title": "Add null guard to aggregator",
+      "type": "fix",
+      "issue_ids": ["ISSUE-001"],
+      "owner": "alex.dev",
+      "due_date": "2025-03-05"
+    },
+    {
+      "title": "Backfill regression coverage",
+      "type": "test",
+      "issue_ids": ["ISSUE-002"],
+      "owner": "qa.bot"
+    }
+  ],
+  "files": [
+    {
+      "path": "services/mood-aggregator.ts",
+      "display_name": "Mood Aggregator",
+      "status": "modified",
+      "issue_ids": ["ISSUE-001"]
+    },
+    {
+      "path": "components/MoodCard.vue",
+      "display_name": "Mood Card",
+      "status": "modified",
+      "issue_ids": ["ISSUE-003"]
+    },
+    {
+      "path": "copy/notifications.md",
+      "display_name": "Notification copy",
+      "status": "modified",
+      "issue_ids": ["ISSUE-004"]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Stand-up recap",
+      "body": "Team agreed the null guard fix is required before release.",
+      "emphasis": "warning"
+    },
+    {
+      "body": "Great reduction in dead code overall compared to previous drop.",
+      "emphasis": "success"
+    }
+  ]
+}

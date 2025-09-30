@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Review Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-header__brand">
+        <h1>Vibe Diary · Code Review</h1>
+        <p id="header-subtitle" class="app-header__subtitle"></p>
+      </div>
+      <div id="header-status" class="app-header__status"></div>
+    </header>
+    <nav class="app-nav">
+      <a href="#summary">Summary</a>
+      <a href="#metrics">Metrics</a>
+      <a href="#severity">Severity</a>
+      <a href="#issues">Issues</a>
+      <a href="#actions">Actions</a>
+      <a href="#files">Files</a>
+      <a href="#notes">Notes</a>
+    </nav>
+
+    <main class="layout">
+      <section id="summary" class="card full"></section>
+      <section id="metrics" class="card"></section>
+      <section id="severity" class="card"></section>
+      <section id="issues" class="card full"></section>
+      <section id="actions" class="card"></section>
+      <section id="files" class="card"></section>
+      <section id="notes" class="card"></section>
+    </main>
+  </div>
+
+  <template id="issue-template">
+    <article class="issue">
+      <header class="issue__header">
+        <span class="issue__severity"></span>
+        <h3 class="issue__title"></h3>
+        <span class="issue__status"></span>
+      </header>
+      <p class="issue__description"></p>
+      <details class="issue__details">
+        <summary>More details</summary>
+        <div class="issue__meta"></div>
+      </details>
+    </article>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
