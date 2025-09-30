@@ -1,184 +1,91 @@
 {
-  "review_id": "rev-20250302-001",
-  "generated_at": "2025-03-02T12:34:56Z",
-  "overall_status": "changes_requested",
+  "review_id": "review-20250930-001",
+  "generated_at": "2025-09-30T05:54:53Z",
+  "overall_status": "blocked",
   "metadata": {
-    "reviewer": "Dante Codes",
-    "role": "Senior Engineer",
-    "tool_name": "CodexReview",
-    "tool_version": "1.4.0",
+    "reviewer": "Codex",
+    "role": "code reviewer",
+    "tool_name": "Codex CLI",
+    "tool_version": "1.0",
     "review_scope": {
-      "repository": "example/vibe-diary",
-      "branch": "feature/refine-mood-tracking",
-      "compare_range": "main...feature/refine-mood-tracking"
+      "repository": "vibe-diary",
+      "branch": "",
+      "compare_range": ""
     },
-    "links": [
-      "https://example.com/review/123",
-      "https://example.com/docs/style-guide"
-    ]
+    "links": []
   },
   "summary": {
-    "headline": "Follow-up required before merge",
-    "details": "Two blocking issues identified around missing null checks and failing tests.",
+    "headline": "Blocking parse errors in homepage controller",
+    "details": "The script cannot execute because it never enters PHP mode and every associative array / foreach map uses an invalid token sequence.",
     "key_points": [
-      "Add coverage for the new mood aggregation helpers",
-      "Address potential NPE when moods are missing"
+      "`<? php` on line 1 prevents the interpreter from ever executing the file.",
+      "Array literals and foreach maps use `' = >` instead of the `=>` token, causing immediate parse errors throughout."
     ],
-    "severity_counts": [
-      { "severity": "blocker", "count": 1 },
-      { "severity": "major", "count": 1 },
-      { "severity": "nit", "count": 2 }
-    ]
+    "severity_counts": [{ "severity": "blocker", "count": 2 }]
   },
   "metrics": {
-    "total_issues": 4,
-    "blocking_issues": 1,
-    "files_with_issues": 2,
-    "tests_requested": 2,
-    "estimated_fix_time_minutes": 180
+    "total_issues": 2,
+    "blocking_issues": 2,
+    "files_with_issues": 1,
+    "tests_requested": 0,
+    "estimated_fix_time_minutes": 10
   },
   "issues": [
     {
-      "id": "ISSUE-001",
-      "title": "Handle missing mood entries",
+      "id": "issue-1",
+      "title": "Malformed PHP opening tag prevents script execution",
       "severity": "blocker",
       "status": "open",
       "category": "logic",
       "scope": {
-        "file": "services/mood-aggregator.ts",
-        "line_start": 88,
-        "line_end": 104,
-        "column": 9
+        "file": "code.php",
+        "line_start": 1,
+        "line_end": 1,
+        "column": 1
       },
-      "description": "The aggregator throws when the user has no mood entries for the period.",
-      "rationale": "Null array access can crash the page and block mood insights.",
+      "description": "The file begins with `<? php` (space between `<?` and `php`). PHP treats this as `<?` followed by plain text, so the runtime never switches into PHP mode. The interpreter will therefore emit the literal source or fatal out, and none of the subsequent logic runs.",
+      "rationale": "This is a fatal parse/interpretation issue that stops the page from loading.",
       "recommendation": {
-        "summary": "Guard against empty arrays before calculating the average.",
-        "diff_snippet": "- const total = moods.reduce(...);\n+ const safeMoods = moods ?? [];\n+ if (!safeMoods.length) return defaultMetrics;",
-        "references": [
-          "https://example.com/docs/nullability"
-        ]
-      },
-      "assignee": "alex.dev",
-      "tags": ["backend", "stability"],
-      "ui_state": {
-        "pinned": true,
-        "highlight": true,
-        "section": "Blockers"
-      }
-    },
-    {
-      "id": "ISSUE-002",
-      "title": "Add missing regression test",
-      "severity": "major",
-      "status": "pending_verification",
-      "category": "test",
-      "scope": {
-        "file": "tests/mood-aggregator.spec.ts",
-        "line_start": 142,
-        "line_end": 176
-      },
-      "description": "New branch for mood streak resets lacks coverage.",
-      "rationale": "We need a regression test to prevent reintroducing the streak bug.",
-      "recommendation": {
-        "summary": "Add a test that verifies mood streak resets when gaps exceed 3 days.",
+        "summary": "Change the first line to the standard opening tag `<?php` so the script is parsed and executed.",
+        "diff_snippet": null,
         "references": []
       },
-      "assignee": "qa.bot",
-      "tags": ["tests"],
-      "ui_state": {
-        "pinned": false,
-        "highlight": false
-      }
+      "assignee": null,
+      "tags": [],
+      "ui_state": { "pinned": true, "highlight": true, "section": null }
     },
     {
-      "id": "ISSUE-003",
-      "title": "Refactor duplicated styling",
-      "severity": "nit",
+      "id": "issue-2",
+      "title": "Associative arrays and foreach loops use invalid `' = >` token",
+      "severity": "blocker",
       "status": "open",
-      "category": "style",
+      "category": "logic",
       "scope": {
-        "file": "components/MoodCard.vue",
-        "line_start": 65,
-        "line_end": 81
+        "file": "code.php",
+        "line_start": 28,
+        "line_end": 28,
+        "column": 1
       },
-      "description": "Button heights differ across mood cards.",
-      "rationale": "Consistency makes hover states readable.",
+      "description": "Every associative array declaration and key/value foreach uses `' = >` (space-separated `=` and `>` tokens) instead of the `=>` operator, e.g. `param_request(array('react' = > $PARAM_EXISTS));`. PHP parses this as two separate tokens (`=` and `>`), resulting in a syntax error. The script never passes compilation.",
+      "rationale": "The parser fails immediately on the first malformed `=>`, preventing deployment.",
       "recommendation": {
-        "summary": "Extract shared Tailwind class set into a utility.",
+        "summary": "Replace all instances of `' = >` with the proper `=>` operator (no space between). Ensure arrays like `array('react' => $PARAM_EXISTS)` and `foreach ($map as $key => $value)` use the correct syntax.",
+        "diff_snippet": null,
         "references": []
       },
-      "tags": ["frontend"],
-      "ui_state": {
-        "highlight": true,
-        "section": "UI polish"
-      }
-    },
-    {
-      "id": "ISSUE-004",
-      "title": "Spell-check notification copy",
-      "severity": "nit",
-      "status": "resolved",
-      "category": "documentation",
-      "scope": {
-        "file": "copy/notifications.md",
-        "line_start": 12,
-        "line_end": 12
-      },
-      "description": "Typo in the new notification stub.",
-      "recommendation": {
-        "summary": "Replace 'recieve' with 'receive'."
-      },
-      "tags": ["copy"],
-      "ui_state": {
-        "pinned": false
-      }
+      "assignee": null,
+      "tags": [],
+      "ui_state": { "pinned": false, "highlight": true, "section": null }
     }
   ],
-  "actions": [
-    {
-      "title": "Add null guard to aggregator",
-      "type": "fix",
-      "issue_ids": ["ISSUE-001"],
-      "owner": "alex.dev",
-      "due_date": "2025-03-05"
-    },
-    {
-      "title": "Backfill regression coverage",
-      "type": "test",
-      "issue_ids": ["ISSUE-002"],
-      "owner": "qa.bot"
-    }
-  ],
+  "actions": [],
   "files": [
     {
-      "path": "services/mood-aggregator.ts",
-      "display_name": "Mood Aggregator",
+      "path": "code.php",
+      "display_name": "code.php",
       "status": "modified",
-      "issue_ids": ["ISSUE-001"]
-    },
-    {
-      "path": "components/MoodCard.vue",
-      "display_name": "Mood Card",
-      "status": "modified",
-      "issue_ids": ["ISSUE-003"]
-    },
-    {
-      "path": "copy/notifications.md",
-      "display_name": "Notification copy",
-      "status": "modified",
-      "issue_ids": ["ISSUE-004"]
+      "issue_ids": ["issue-1", "issue-2"]
     }
   ],
-  "notes": [
-    {
-      "title": "Stand-up recap",
-      "body": "Team agreed the null guard fix is required before release.",
-      "emphasis": "warning"
-    },
-    {
-      "body": "Great reduction in dead code overall compared to previous drop.",
-      "emphasis": "success"
-    }
-  ]
+  "notes": []
 }

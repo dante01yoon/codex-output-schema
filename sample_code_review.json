@@ -25,9 +25,18 @@
       "Address potential NPE when moods are missing"
     ],
     "severity_counts": [
-      { "severity": "blocker", "count": 1 },
-      { "severity": "major", "count": 1 },
-      { "severity": "nit", "count": 2 }
+      {
+        "severity": "blocker",
+        "count": 1
+      },
+      {
+        "severity": "major",
+        "count": 1
+      },
+      {
+        "severity": "nit",
+        "count": 2
+      }
     ]
   },
   "metrics": {
@@ -60,7 +69,10 @@
         ]
       },
       "assignee": "alex.dev",
-      "tags": ["backend", "stability"],
+      "tags": [
+        "backend",
+        "stability"
+      ],
       "ui_state": {
         "pinned": true,
         "highlight": true,
@@ -76,19 +88,24 @@
       "scope": {
         "file": "tests/mood-aggregator.spec.ts",
         "line_start": 142,
-        "line_end": 176
+        "line_end": 176,
+        "column": null
       },
       "description": "New branch for mood streak resets lacks coverage.",
       "rationale": "We need a regression test to prevent reintroducing the streak bug.",
       "recommendation": {
         "summary": "Add a test that verifies mood streak resets when gaps exceed 3 days.",
-        "references": []
+        "references": [],
+        "diff_snippet": null
       },
       "assignee": "qa.bot",
-      "tags": ["tests"],
+      "tags": [
+        "tests"
+      ],
       "ui_state": {
         "pinned": false,
-        "highlight": false
+        "highlight": false,
+        "section": null
       }
     },
     {
@@ -100,19 +117,25 @@
       "scope": {
         "file": "components/MoodCard.vue",
         "line_start": 65,
-        "line_end": 81
+        "line_end": 81,
+        "column": null
       },
       "description": "Button heights differ across mood cards.",
       "rationale": "Consistency makes hover states readable.",
       "recommendation": {
         "summary": "Extract shared Tailwind class set into a utility.",
-        "references": []
+        "references": [],
+        "diff_snippet": null
       },
-      "tags": ["frontend"],
+      "tags": [
+        "frontend"
+      ],
       "ui_state": {
         "highlight": true,
-        "section": "UI polish"
-      }
+        "section": "UI polish",
+        "pinned": false
+      },
+      "assignee": null
     },
     {
       "id": "ISSUE-004",
@@ -123,31 +146,45 @@
       "scope": {
         "file": "copy/notifications.md",
         "line_start": 12,
-        "line_end": 12
+        "line_end": 12,
+        "column": null
       },
       "description": "Typo in the new notification stub.",
       "recommendation": {
-        "summary": "Replace 'recieve' with 'receive'."
+        "summary": "Replace 'recieve' with 'receive'.",
+        "diff_snippet": null,
+        "references": []
       },
-      "tags": ["copy"],
+      "tags": [
+        "copy"
+      ],
       "ui_state": {
-        "pinned": false
-      }
+        "pinned": false,
+        "highlight": false,
+        "section": null
+      },
+      "rationale": null,
+      "assignee": null
     }
   ],
   "actions": [
     {
       "title": "Add null guard to aggregator",
       "type": "fix",
-      "issue_ids": ["ISSUE-001"],
+      "issue_ids": [
+        "ISSUE-001"
+      ],
       "owner": "alex.dev",
       "due_date": "2025-03-05"
     },
     {
       "title": "Backfill regression coverage",
       "type": "test",
-      "issue_ids": ["ISSUE-002"],
-      "owner": "qa.bot"
+      "issue_ids": [
+        "ISSUE-002"
+      ],
+      "owner": "qa.bot",
+      "due_date": null
     }
   ],
   "files": [
@@ -155,19 +192,25 @@
       "path": "services/mood-aggregator.ts",
       "display_name": "Mood Aggregator",
       "status": "modified",
-      "issue_ids": ["ISSUE-001"]
+      "issue_ids": [
+        "ISSUE-001"
+      ]
     },
     {
       "path": "components/MoodCard.vue",
       "display_name": "Mood Card",
       "status": "modified",
-      "issue_ids": ["ISSUE-003"]
+      "issue_ids": [
+        "ISSUE-003"
+      ]
     },
     {
       "path": "copy/notifications.md",
       "display_name": "Notification copy",
       "status": "modified",
-      "issue_ids": ["ISSUE-004"]
+      "issue_ids": [
+        "ISSUE-004"
+      ]
     }
   ],
   "notes": [
@@ -178,7 +221,8 @@
     },
     {
       "body": "Great reduction in dead code overall compared to previous drop.",
-      "emphasis": "success"
+      "emphasis": "success",
+      "title": null
     }
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "review_id": "dfab2df1-0c64-4f17-ab4e-6b2a90e76476",
+  "generated_at": "2025-02-14T17:08:21.000Z",
+  "overall_status": "blocked",
+  "metadata": {
+    "reviewer": "Codex (GPT-5)",
+    "role": "code_reviewer",
+    "tool_name": "Codex CLI",
+    "tool_version": "1.0.0",
+    "review_scope": { "repository": "", "branch": "", "compare_range": "" },
+    "links": [
+      "https://gist.githubusercontent.com/nikcub/3833406/raw/97891e880b4ed6bd29d514b983669f611a2523a7/index.php"
+    ]
+  },
+  "summary": {
+    "headline": "Unable to access remote code",
+    "details": "I can’t reach the provided gist because the environment forbids outbound network access.",
+    "key_points": [
+      "Please paste the PHP source here so I can perform the review."
+    ],
+    "severity_counts": []
+  },
+  "metrics": {
+    "total_issues": 0,
+    "blocking_issues": 0,
+    "files_with_issues": 0,
+    "tests_requested": 0,
+    "estimated_fix_time_minutes": 0
+  },
+  "issues": [],
+  "actions": [],
+  "files": [],
+  "notes": [
+    {
+      "title": null,
+      "body": "The environment is sandboxed in read-only mode with no network, so I need the file contents locally to continue.",
+      "emphasis": "info"
+    }
+  ]
+}
